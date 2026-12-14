@@ -1,5 +1,63 @@
 # Changelog
 
+## 2.75.0
+
+Kimai **2.75.0** packaged for Home Assistant OS.
+
+Image: `ghcr.io/estirao/kimai-ha:2.75.0`. Architectures: `amd64` and `aarch64`.
+
+[Official Kimai release](https://github.com/kimai/kimai/releases/tag/2.75.0).
+
+Updating the repository does not upgrade Home Assistant. Keep automatic updates disabled.
+
+Back up Kimai and MariaDB together before updating. A container downgrade does not reverse database migrations.
+
+Basic startup, fresh MariaDB initialization and app-container recreation were tested on both architectures. This is not a test of migration from your existing database or of installed plugins.
+
+#### Official Kimai release notes
+
+**Compatible with PHP 8.2 to 8.5**
+
+#### Features
+
+- New HTML email layout (#6390)
+- Improved email test command (templates + language) (#6390)
+- Export `Projects by month, activity and user` via code (faster & less memory) (#6369)
+- Added Excel export for Project `Monthly report` (#6369)
+- Send security related emails (#6390)
+  - Email address was changed - thanks xpnt0
+  - API Token was added
+  - API Token was deleted
+
+#### Maintenance
+
+- Unify labels in form filter and tables: Duration, Costs, Revenue (#6369)
+- Update browsers title/tab upon page load (#6385) - thanks to 6801318d8d
+- Support datatable title and top margin (#6369)
+- Get rid of more macro deprecations (#6369)
+- Translations update from Hosted Weblate (#6365)
+
+#### Bugfixes
+
+- API: Recent timesheets endpoint documented invalid default value (#6382)
+- API: Rates endpoints accept requests without rate and store that as zero (#6381)
+- API: Duplicating a project does not copy hidden activities (#6383) - thanks kukanggg89
+- Unlock screen for SAML users prevented noth logout and fully re-authentication (#6369)
+- Multiple datatable on one page with activated "mobile" profile failed to activate context menu (#6369)
+- Export PDF renderer failed to revert locale to the one of the request (#6369)
+- Prevent negative break duration (#6369) - thanks Dekku-researcher 
+
+#### 🚨 Security
+
+- Prevent Twig Sandbox escapes (#6369) - thanks mioso
+- Escape Avatar URLs (#6369) - thanks xpnt0 
+- Calendar sidebar exposed another team's project and activity (#6356) - thanks to WojciechCiemski joostgrunwald
+- Do not search in internal meta-fields (#6369) - thanks xpnt0 
+
+You can read more about all security reports [here](https://www.kimai.org/documentation/bughunter.html#published-vulnerabilities) or grab this [RSS feed](https://www.kimai.org/security.xml) to get notified about new published advisories.
+
+Involved in this release: kevinpapst, aspopovic, flytothehighest, Gabriel, Massimo Pissarello, Mika, milotype, Vág Csaba and Watchman89, WojciechCiemski, joostgrunwald, 6801318d8d, kukanggg89, Dekku-researcher, mioso, xpnt0
+
 ## 2.74.0
 
 Kimai **2.74.0** packaged for Home Assistant OS.
