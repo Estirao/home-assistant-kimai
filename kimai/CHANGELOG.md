@@ -1,5 +1,38 @@
 # Changelog
 
+## 2.77.0
+
+Kimai **2.77.0** packaged for Home Assistant OS.
+
+Image: `ghcr.io/estirao/kimai-ha:2.77.0`. Architectures: `amd64` and `aarch64`.
+
+[Official Kimai release](https://github.com/kimai/kimai/releases/tag/2.77.0).
+
+Updating the repository does not upgrade Home Assistant. Keep automatic updates disabled.
+
+Back up Kimai and MariaDB together before updating. A container downgrade does not reverse database migrations.
+
+Basic startup, fresh MariaDB initialization and app-container recreation were tested on both architectures. This is not a test of migration from your existing database or of installed plugins.
+
+#### Official Kimai release notes
+
+**Compatible with PHP 8.2 to 8.5**
+
+- Upgrade tests to PHPUnit 11 (#6410) - thanks TomasVotruba
+- Delete `remember_me` cookie on SAML logout (#6409) 
+- Emails cannot be changed to an invalid value by SAML (#6409) 
+- Translations update from Hosted Weblate (#6407)
+
+#### 🚨 Security
+
+- Use new Twig Sandbox (#6400)
+- Prevent invalid matching of non-ascii character in SAML identifier (#6409) - thanks xpnt0
+- Prevent SAML replay attacks (#6411) - thanks xpnt0
+- Require `X-Requested-With: Kimai` header in API session context (#6406) - thanks manus-pi
+- Require full auth for certain API endpoints (#6408) - thanks Wiese39
+
+You can read more about all security reports [here](https://www.kimai.org/documentation/bughunter.html#published-vulnerabilities) or grab this [RSS feed](https://www.kimai.org/security.xml) to get notified about new published advisories.
+
 ## 2.76.0
 
 Kimai **2.76.0** packaged for Home Assistant OS.
