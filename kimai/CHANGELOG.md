@@ -1,5 +1,62 @@
 # Changelog
 
+## 2.78.0
+
+Kimai **2.78.0** packaged for Home Assistant OS.
+
+Image: `ghcr.io/estirao/kimai-ha:2.78.0`. Architectures: `amd64` and `aarch64`.
+
+[Official Kimai release](https://github.com/kimai/kimai/releases/tag/2.78.0).
+
+Updating the repository does not upgrade Home Assistant. Keep automatic updates disabled.
+
+Back up Kimai and MariaDB together before updating. A container downgrade does not reverse database migrations.
+
+Basic startup, fresh MariaDB initialization and app-container recreation were tested on both architectures. This is not a test of migration from your existing database or of installed plugins.
+
+#### Official Kimai release notes
+
+**Compatible with PHP 8.3 to 8.5**
+
+The required minimum PHP version is now 8.3. Read more at https://www.php.net/supported-versions.php.  If you are still using an older version of PHP, be aware that it has reached the end of its life cycle (EOL) and does not receive security updates. Upgrade to PHP 8.5 directly to avoid future issues, as Kimai will require it soon.
+
+#### Improvements
+
+- Require PHP 8.3 minimum (#6435)
+- Code comments to stop false-negative advisories (#6448)
+- Replace `empty()` on arrays with `=== []` (#6425) - thanks TomasVotruba
+- Support plural forms in strings with counter (#6445)
+- Translations update from Hosted Weblate (#6414) (#6442)
+
+#### Bugfixes
+
+- Apply default value for `page` param (#6437)
+- Fix remove filter link on paginated listings (#6434) - thanks ardazeybek-dev
+- Fix placeholder handling for empty text in KimaiForm (#6416)
+- Fix `saml_config` is not defined in 2FA screens (#6418)
+- The 2FA screen does not need social authentication (#6418)
+
+#### 🚨 Security
+
+The API method `PATCH /api/users/{id}` does not allow to change the email address of your own account anymore, if you
+authenticate with an API token. The field `email` is not available in that case: requests that contain it are rejected with `400`,
+even if the email address is unchanged. Changing the email address of other users still works (permission `edit_other_profile`).
+
+- Upgraded composer and frontend dependencies (#6418)
+- TOTP caching to prevent replay attacks (#6420)
+- Send emails on security related changes (#6419)
+- Only include visible user preferences in invoice model (#6418)
+- Users change their own timesheets in punch-clock mode with team timesheet form (#6444) - thanks parasyte-eu
+- Require full-auth for UI delete routes (#6440) - thanks kumamanui
+- Prevent API tokens from changing their own email (#6439) - thanks sahinedu180
+- Check fully authentication in user profile edit (#6436) - thanks kumamanui
+- Apply team permissions to user reports, monthly projects report and weekly hours (#6323) - thanks dragomir-am
+- Save API tokens as fast SHA-256 hash (#6421) - thanks RealThanhNguyxn
+
+You can read more about all security reports [here](https://www.kimai.org/documentation/bughunter.html#published-vulnerabilities) or grab this [RSS feed](https://www.kimai.org/security.xml) to get notified about new published advisories.
+
+Involved in this release: ardazeybek-dev, dragomir-am, kevinpapst, RealThanhNguyxn, sahinedu180, kumamanui, marcus905, TomasVotruba, aspopovic, Daniel Nylander, justcontributor, Massimo Pissarello, max, Michał Stelmach, milotype , ssantos, suyeon kim, Watchman89 and Yonggen
+
 ## 2.77.0
 
 Kimai **2.77.0** packaged for Home Assistant OS.
