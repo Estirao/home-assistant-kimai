@@ -1,5 +1,46 @@
 # Changelog
 
+## 2.79.0
+
+Kimai **2.79.0** packaged for Home Assistant OS.
+
+Image: `ghcr.io/estirao/kimai-ha:2.79.0`. Architectures: `amd64` and `aarch64`.
+
+[Official Kimai release](https://github.com/kimai/kimai/releases/tag/2.79.0).
+
+Updating the repository does not upgrade Home Assistant. Keep automatic updates disabled.
+
+Back up Kimai and MariaDB together before updating. A container downgrade does not reverse database migrations.
+
+Basic startup, fresh MariaDB initialization and app-container recreation were tested on both architectures. This is not a test of migration from your existing database or of installed plugins.
+
+#### Official Kimai release notes
+
+**Compatible with PHP 8.3 to 8.5**
+
+#### Features
+
+- Keep the context menu inside the viewport (#6453) - thanks glazperle
+- Pre-select browser timezone in Wizard (#6451)
+- Added TimesheetQuery Event for plugin devs (#6473)
+
+#### Maintenance
+
+- Upgrade Tomselect (#6452)
+- Fix twig and pagerfanta deprecations (#6450) (#6456)
+- Added support for testing plugins in `dev` and `CI` (#6466) (#6467)
+
+#### Security
+
+- Upgrade frontend + composer dependencies (#6458) (#6450)
+- Upgrade `xmlseclibs` to v5 (#6471)
+- Support SAML logout, new configuration options, pin login to browser (#6472)
+- Hard-disable of self-registration (#6450) - thanks sumrise0828
+
+You can read more about all security reports [here](https://www.kimai.org/documentation/bughunter.html#published-vulnerabilities) or grab this [RSS feed](https://www.kimai.org/security.xml) to get notified about new published advisories.
+
+Involved in this release: glazperle and kevinpapst
+
 ## 2.78.0
 
 Kimai **2.78.0** packaged for Home Assistant OS.
